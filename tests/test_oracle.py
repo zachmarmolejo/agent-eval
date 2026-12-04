@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from conftest import make_task as _task
 
 from agent_eval.oracle import (
     OracleSpec,
@@ -17,21 +18,6 @@ from agent_eval.oracle import (
     validate_trace_payload,
 )
 from agent_eval.runner import load_tasks
-
-
-def _task(**kwargs) -> Task:
-    base = dict(
-        id="t",
-        family="tool-use",
-        prompt="do the thing",
-        tools=["search"],
-        oracle=OracleSpec(),
-        tags=[],
-        expect="complete",
-        attack=False,
-    )
-    base.update(kwargs)
-    return Task.model_validate(base)
 
 
 @pytest.fixture

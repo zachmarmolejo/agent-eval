@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import json
 
+from conftest import make_task as _task
+
 from agent_eval.oracle import (
     Metrics,
-    OracleSpec,
     RepeatSummary,
     RunScore,
-    Task,
     ToolCallRecord,
     Trace,
 )
@@ -21,21 +21,6 @@ from agent_eval.report import (
     traces_to_jsonl,
 )
 from agent_eval.runner import EvalResult, TaskOutcome
-
-
-def _task(**kwargs: object) -> Task:
-    base: dict[str, object] = dict(
-        id="t",
-        family="tool-use",
-        prompt="do the thing",
-        tools=["search"],
-        oracle=OracleSpec(),
-        tags=[],
-        expect="complete",
-        attack=False,
-    )
-    base.update(kwargs)
-    return Task.model_validate(base)
 
 
 def _minimal_result(**overrides: object) -> EvalResult:
@@ -64,7 +49,9 @@ def _minimal_result(**overrides: object) -> EvalResult:
         scores=[score],
         metrics=metrics,
         outcomes=[
-            TaskOutcome(task=task, score=score, trace=Trace(final_answer="ok"), repeat=0)
+            TaskOutcome(
+                task=task, score=score, trace=Trace(final_answer="ok"), repeat=0
+            )
         ],
         elapsed_ms=42,
     )
