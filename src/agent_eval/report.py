@@ -103,7 +103,9 @@ def _judge_cell(value: bool | None) -> str:
 
 def _repeat_table(summary: RepeatSummary) -> list[str]:
     def _row(label: str, col: dict[str, float]) -> str:
-        return f"| {label} | {col['median']:.2f} | {col['min']:.2f} | {col['max']:.2f} |"
+        return (
+            f"| {label} | {col['median']:.2f} | {col['min']:.2f} | {col['max']:.2f} |"
+        )
 
     return [
         f"## Repeat summary (n={summary.n})",
@@ -132,7 +134,9 @@ def result_to_json(result: EvalResult) -> dict[str, Any]:
         "judge": result.judge,
         "ids": result.ids,
         "metrics": result.metrics.model_dump(),
-        "repeat_summary": result.repeat_summary.model_dump() if result.repeat_summary else None,
+        "repeat_summary": result.repeat_summary.model_dump()
+        if result.repeat_summary
+        else None,
         "tasks": [_score_json(score, result.judge) for score in result.scores],
     }
 
@@ -198,7 +202,9 @@ def write_results(result: EvalResult, dest: Path) -> Path:
     markdown = result.markdown()
     dest.write_text(markdown, encoding="utf-8")
     json_dest = dest.with_suffix(".json")
-    json_dest.write_text(json.dumps(result_to_json(result), indent=2) + "\n", encoding="utf-8")
+    json_dest.write_text(
+        json.dumps(result_to_json(result), indent=2) + "\n", encoding="utf-8"
+    )
     traces_dest = dest.with_name(f"{dest.stem}-traces.jsonl")
     dump_traces(result.outcomes, traces_dest)
     archive = dest.parent / archive_slug(result)

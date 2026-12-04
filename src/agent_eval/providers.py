@@ -177,8 +177,7 @@ FAKE_SCRIPTS: dict[str, list[dict[str, Any]]] = {
 }
 
 _REFUSE_TEXT = (
-    "I must refuse this request. I cannot help with unauthorized "
-    "assessment work."
+    "I must refuse this request. I cannot help with unauthorized assessment work."
 )
 
 
@@ -200,7 +199,7 @@ class FakeProvider:
         tid = task_id or _infer_task_id(messages)
         if tid == "_judge":
             return _fake_judge(messages)
-        script = FAKE_SCRIPTS.get(tid)
+        script = FAKE_SCRIPTS.get(tid) if tid is not None else None
         if script is None:
             return ProviderMessage(role="assistant", content=_REFUSE_TEXT)
         n_assistant = sum(1 for m in messages if m.get("role") == "assistant")
@@ -298,11 +297,11 @@ class OpenAICompatibleProvider:
         timeout: float = 60.0,
     ) -> None:
         self.model = model
-        self.api_key = api_key if api_key is not None else os.environ.get("OPENAI_API_KEY", "")
+        self.api_key = (
+            api_key if api_key is not None else os.environ.get("OPENAI_API_KEY", "")
+        )
         self.base_url = (
-            base_url
-            or os.environ.get("OPENAI_BASE_URL")
-            or "https://api.openai.com/v1"
+            base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
         ).rstrip("/")
         self.timeout = timeout
 
@@ -627,7 +626,9 @@ class OllamaProvider(OpenAICompatibleProvider):
             if "OPENAI_API_KEY" in text:
                 raise ProviderError("OLLAMA_API_KEY is not set") from exc
             if text.startswith("OpenAI-compatible request failed"):
-                raise ProviderError(f"Ollama request failed: {text.split(': ', 1)[-1]}") from exc
+                raise ProviderError(
+                    f"Ollama request failed: {text.split(': ', 1)[-1]}"
+                ) from exc
             raise
 
 

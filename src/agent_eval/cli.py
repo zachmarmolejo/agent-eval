@@ -37,7 +37,9 @@ def _parse_ids(task: str | None, ids: str | None) -> list[str] | None:
     return found or None
 
 
-def _resolve_judge(spec: str | None, eval_provider: Provider) -> tuple[Provider | None, str | None]:
+def _resolve_judge(
+    spec: str | None, eval_provider: Provider
+) -> tuple[Provider | None, str | None]:
     if spec is None:
         return None, None
     if spec in {"same", ""}:

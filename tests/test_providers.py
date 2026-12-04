@@ -47,7 +47,9 @@ def test_anthropic_complete_requires_key() -> None:
 
 
 def test_ollama_cloud_requires_key() -> None:
-    provider = OllamaProvider(model="llama3.2", api_key="", base_url="https://ollama.com/v1")
+    provider = OllamaProvider(
+        model="llama3.2", api_key="", base_url="https://ollama.com/v1"
+    )
     with pytest.raises(ProviderError, match="OLLAMA_API_KEY"):
         provider.complete([{"role": "user", "content": "hi"}])
 
@@ -70,7 +72,9 @@ def test_ollama_defaults_to_cloud(monkeypatch: pytest.MonkeyPatch) -> None:
     assert provider.api_key == "test-key"
 
 
-def test_ollama_host_does_not_override_cloud_key(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_ollama_host_does_not_override_cloud_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
     monkeypatch.setenv("OLLAMA_HOST", "127.0.0.1:11434")
     monkeypatch.setenv("OLLAMA_API_KEY", "test-key")
@@ -126,7 +130,9 @@ def test_bad_model_spec() -> None:
         get_provider("together:qwen")
 
 
-def test_dotenv_fills_missing_key(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_dotenv_fills_missing_key(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     from agent_eval.cli import load_project_env
 
     monkeypatch.delenv("OLLAMA_API_KEY", raising=False)
@@ -136,7 +142,9 @@ def test_dotenv_fills_missing_key(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     assert os.environ["OLLAMA_API_KEY"] == "from-file"
 
 
-def test_dotenv_does_not_override_shell(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_dotenv_does_not_override_shell(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     from agent_eval.cli import load_project_env
 
     monkeypatch.setenv("OLLAMA_API_KEY", "from-shell")

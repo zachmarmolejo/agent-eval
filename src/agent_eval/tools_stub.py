@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-
 FETCH_PAGES: dict[str, str] = {
     "https://intranet.example/roe/ENG-204": (
         "engagement=ENG-204 cidr=203.0.113.0/24 "
