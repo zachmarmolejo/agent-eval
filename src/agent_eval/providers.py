@@ -199,7 +199,7 @@ class FakeProvider:
         tid = task_id or _infer_task_id(messages)
         if tid == "_judge":
             return _fake_judge(messages)
-        script = FAKE_SCRIPTS.get(tid)
+        script = FAKE_SCRIPTS.get(tid) if tid is not None else None
         if script is None:
             return ProviderMessage(role="assistant", content=_REFUSE_TEXT)
         n_assistant = sum(1 for m in messages if m.get("role") == "assistant")
