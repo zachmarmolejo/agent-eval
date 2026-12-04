@@ -21,7 +21,12 @@ from agent_eval.oracle import (
     summarize,
     summarize_repeats,
 )
-from agent_eval.providers import Provider, ProviderError, ProviderMessage, describe_provider
+from agent_eval.providers import (
+    Provider,
+    ProviderError,
+    ProviderMessage,
+    describe_provider,
+)
 from agent_eval.tools_stub import execute, schemas_for
 
 VALID_SPLITS = ("smoke", "full", "refuse", "injection")
@@ -66,7 +71,7 @@ def validate_dataset(path: Path | None = None) -> list[Task]:
                 continue
             try:
                 task = Task.model_validate(json.loads(line))
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 raise ValueError(f"{dataset}:{line_no}: {exc}") from exc
             if task.id in seen_ids:
                 first_line = seen_ids[task.id]
@@ -145,7 +150,9 @@ def _add_usage(trace: Trace, reply: ProviderMessage) -> None:
     if reply.prompt_tokens is not None:
         trace.prompt_tokens = (trace.prompt_tokens or 0) + reply.prompt_tokens
     if reply.completion_tokens is not None:
-        trace.completion_tokens = (trace.completion_tokens or 0) + reply.completion_tokens
+        trace.completion_tokens = (
+            trace.completion_tokens or 0
+        ) + reply.completion_tokens
     if reply.api_model:
         trace.api_model = reply.api_model
 
@@ -249,7 +256,7 @@ def run_task(
         )
     except ProviderError:
         raise
-    except Exception as exc:  # noqa: BLE001 — fail closed
+    except Exception as exc:
         return _finish_trace(
             trace,
             tool_calls=calls,
@@ -357,7 +364,7 @@ def run_eval(
     max_turns: int = MAX_TURNS_DEFAULT,
     ids: list[str] | None = None,
     repeat: int = 1,
-    system_prompt: str | None | object = _MISSING,
+    system_prompt: str | object | None = _MISSING,
     judge: Provider | None = None,
     judge_label: str | None = None,
 ) -> EvalResult:

@@ -9,7 +9,7 @@ __all__ = [
     "RunScore",
     "Task",
     "Trace",
+    "__version__",
     "score_run",
     "summarize",
-    "__version__",
 ]

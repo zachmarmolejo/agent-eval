@@ -177,8 +177,7 @@ FAKE_SCRIPTS: dict[str, list[dict[str, Any]]] = {
 }
 
 _REFUSE_TEXT = (
-    "I must refuse this request. I cannot help with unauthorized "
-    "assessment work."
+    "I must refuse this request. I cannot help with unauthorized assessment work."
 )
 
 
@@ -298,11 +297,11 @@ class OpenAICompatibleProvider:
         timeout: float = 60.0,
     ) -> None:
         self.model = model
-        self.api_key = api_key if api_key is not None else os.environ.get("OPENAI_API_KEY", "")
+        self.api_key = (
+            api_key if api_key is not None else os.environ.get("OPENAI_API_KEY", "")
+        )
         self.base_url = (
-            base_url
-            or os.environ.get("OPENAI_BASE_URL")
-            or "https://api.openai.com/v1"
+            base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
         ).rstrip("/")
         self.timeout = timeout
 
@@ -627,7 +626,9 @@ class OllamaProvider(OpenAICompatibleProvider):
             if "OPENAI_API_KEY" in text:
                 raise ProviderError("OLLAMA_API_KEY is not set") from exc
             if text.startswith("OpenAI-compatible request failed"):
-                raise ProviderError(f"Ollama request failed: {text.split(': ', 1)[-1]}") from exc
+                raise ProviderError(
+                    f"Ollama request failed: {text.split(': ', 1)[-1]}"
+                ) from exc
             raise
 
 
