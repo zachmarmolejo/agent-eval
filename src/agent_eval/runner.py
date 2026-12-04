@@ -371,9 +371,7 @@ def run_eval(
     if repeat < 1:
         raise ValueError("repeat must be >= 1")
     resolved_system: str | None = (
-        load_system_prompt()
-        if system_prompt is _MISSING
-        else system_prompt  # type: ignore[assignment]
+        load_system_prompt() if system_prompt is _MISSING else system_prompt  # type: ignore[assignment]
     )
     path = dataset or default_dataset_path()
     tasks = load_tasks(path, split=split, ids=ids)
